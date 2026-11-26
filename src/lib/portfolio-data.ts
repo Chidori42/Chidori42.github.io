@@ -18,7 +18,7 @@ export const profile = {
 };
 
 export const cutout = {
-  url: '/assets/portfolio-cutout.webp',
+  url: '/assets/ME.png',
 };
 
 export const skills = [
