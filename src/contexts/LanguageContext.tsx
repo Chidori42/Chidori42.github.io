@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Language, translations, getDirection } from '@/lib/i18n';
+import { getDirection, type Language } from '@/lib/language';
+import { graphicPortfolioCopy } from '@/lib/graphic-portfolio-copy';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: typeof translations.en;
   direction: 'ltr' | 'rtl';
 }
 
@@ -21,7 +21,8 @@ const readSavedLanguage = (): Language => {
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>(readSavedLanguage);
-  const t = translations[language];
+  const direction = getDirection(language);
+  const copy = graphicPortfolioCopy[language];
 
   useEffect(() => {
     try {
@@ -29,19 +30,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     } catch {
       // The language still works for the current visit when storage is unavailable.
     }
-    document.documentElement.dir = getDirection(language);
+    document.documentElement.dir = direction;
     document.documentElement.lang = language;
-    document.title = t.documentTitle;
-    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', t.documentDescription);
-    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', t.documentTitle);
-    document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', t.documentDescription);
-  }, [language, t]);
+    document.title = copy.documentTitle;
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', copy.documentDescription);
+    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', copy.documentTitle);
+    document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', copy.documentDescription);
+  }, [language, direction, copy]);
 
   const value = {
     language,
     setLanguage,
-    t,
-    direction: getDirection(language),
+    direction,
   };
 
   return (
