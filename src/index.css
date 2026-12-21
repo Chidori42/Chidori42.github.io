@@ -1,212 +1,167 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Permanent+Marker&display=swap');
+@import "tailwindcss";
 
-@font-face {
-  font-family: 'Open Sauce Sans';
-  src: url('/fonts/OpenSauceSans-Regular.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: "Caveat", cursive;
 }
-
-@font-face {
-  font-family: 'Open Sauce Sans';
-  src: url('/fonts/OpenSauceSans-Medium.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Open Sauce Sans';
-  src: url('/fonts/OpenSauceSans-SemiBold.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Open Sauce Sans';
-  src: url('/fonts/OpenSauceSans-Bold.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lutfey Arabic DEMO';
-  src: url('/fonts/LutfeyArabicDEMO-Regular.otf') format('opentype');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  unicode-range: U+0621-063A, U+0641-064A, U+0671, U+0679, U+067E, U+0686, U+0688, U+068A, U+068E, U+0690-0691, U+0695, U+0698, U+069C, U+069F-06A1, U+06A4-06A5, U+06A7-06A9, U+06AE-06AF, U+06B5, U+06BA, U+06BD-06BE, U+06C1-06C3, U+06C6, U+06CC, U+06CE, U+06D1-06D3, U+0762;
-}
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 40 20% 96%;
-    --foreground: 240 6% 9%;
-    --primary: 354 86% 55%;
-    --primary-foreground: 0 0% 100%;
-    --muted-foreground: 240 4% 43%;
-    --border: 35 10% 84%;
-    --radius: 0;
-  }
-
-  * {
-    @apply border-border;
-  }
-
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #1c222c;
+    background-color: #132623;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Open Sauce Sans', 'DM Sans', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c83e2b;
+    outline-offset: 2px;
   }
 }
 
-.graphic-portfolio {
-  --ed-paper: #f5f3ed;
-  min-height: 100vh;
-  color: #111211;
-  background: var(--ed-paper);
-  font-family: 'DM Sans', 'Open Sauce Sans', sans-serif;
+/* Solid fallback behind ShapeWaves canvas */
+.desk-blueprint {
+  background-color: #132623;
 }
 
-html[lang='ar'] .graphic-portfolio {
-  font-family: 'Lutfey Arabic DEMO', 'Noto Sans Arabic', 'DM Sans', sans-serif;
-}
-
-html[lang='ar'] .graphic-portfolio [dir='ltr'] {
-  font-family: 'DM Sans', 'Open Sauce Sans', sans-serif;
-}
-
-html[lang='ar'] .graphic-portfolio .font-wide,
-html[lang='ar'] .graphic-portfolio .font-wide-md,
-html[lang='ar'] .graphic-portfolio .font-mono,
-html[lang='ar'] .graphic-portfolio .font-hand {
-  font-family: 'Lutfey Arabic DEMO', 'Noto Sans Arabic', 'DM Sans', sans-serif;
-  letter-spacing: normal;
-}
-
-html[lang='ar'] .graphic-portfolio [class*='tracking-'] {
-  letter-spacing: normal;
-}
-
-html[lang='ar'] .graphic-portfolio [dir='ltr'].font-wide,
-html[lang='ar'] .graphic-portfolio [dir='ltr'] .font-wide {
-  font-family: 'Archivo Black', sans-serif;
-}
-
-html[lang='ar'] .graphic-portfolio [dir='ltr'].font-wide-md,
-html[lang='ar'] .graphic-portfolio [dir='ltr'] .font-wide-md {
-  font-family: 'DM Sans', 'Open Sauce Sans', sans-serif;
-}
-
-.graphic-portfolio .graph-paper {
-  position: relative;
-  background-color: var(--ed-paper);
+/* Kraft hardboard clipboard */
+.kraft-board {
+  background-color: #c79a6b;
   background-image:
-    linear-gradient(rgba(35, 36, 34, .075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 36, 34, .075) 1px, transparent 1px);
-  background-size: 32px 32px;
+    repeating-linear-gradient(
+      90deg,
+      rgba(110, 68, 30, 0.035) 0px,
+      rgba(110, 68, 30, 0.035) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(160deg, #cfa476 0%, #bf9060 58%, #b18253 100%);
+  box-shadow:
+    0 24px 55px -16px rgba(9, 20, 38, 0.52),
+    0 8px 18px -6px rgba(9, 20, 38, 0.32),
+    inset 0 1px 0 rgba(255, 240, 220, 0.42),
+    inset 0 -2px 0 rgba(90, 52, 20, 0.3);
 }
 
-.graphic-portfolio .name-band {
+/* Warm cotton CV paper */
+.paper-sheet {
+  background-color: #faf8f3;
+  background-image:
+    radial-gradient(rgba(60, 52, 40, 0.025) 0.75px, transparent 0),
+    linear-gradient(180deg, #fcfaf6 0%, #f7f4ed 100%);
+  background-size: 14px 14px, 100% 100%;
+  box-shadow:
+    0 10px 26px -10px rgba(28, 34, 44, 0.22),
+    0 2px 6px rgba(28, 34, 44, 0.08);
+}
+
+/* Subtle graph paper for bio sheet */
+.graph-paper {
+  background-color: #f4f2ec;
+  background-image:
+    linear-gradient(to right, rgba(28, 65, 59, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 65, 59, 0.075) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Torn bottom paper edge for bio sheet */
+.torn-edge-bottom {
   clip-path: polygon(
-    0% 1.72%, 1.6666666666666667% 0.40%, 3.3333333333333335% 1.55%, 5% 0.27%, 6.666666666666667% 2.06%,
-    8.333333333333332% 1.00%, 10% 2.30%, 11.666666666666666% 1.74%, 13.333333333333334% 2.35%, 15% 1.96%,
-    16.666666666666664% 0.62%, 18.333333333333332% 3.29%, 20% 0.42%, 21.666666666666668% 3.34%, 23.333333333333332% 1.47%,
-    25% 2.35%, 26.666666666666668% 0.60%, 28.333333333333332% 1.56%, 30% 1.91%, 31.666666666666664% 0.54%,
-    33.33333333333333% 1.23%, 35% 0.28%, 36.666666666666664% 0.84%, 38.333333333333336% 1.65%, 40% 2.11%,
-    41.66666666666667% 2.66%, 43.333333333333336% 0.48%, 45% 1.58%, 46.666666666666664% 0.17%, 48.333333333333336% 2.38%,
-    50% 3.34%, 51.66666666666667% 1.53%, 53.333333333333336% 1.54%, 55.00000000000001% 1.58%, 56.666666666666664% 0.92%,
-    58.333333333333336% 2.60%, 60% 0.95%, 61.66666666666667% 3.00%, 63.33333333333333% 3.24%, 65% 2.62%,
-    66.66666666666666% 1.94%, 68.33333333333333% 1.13%, 70% 0.75%, 71.66666666666667% 2.40%, 73.33333333333333% 0.93%,
-    75% 0.02%, 76.66666666666667% 2.05%, 78.33333333333333% 0.31%, 80% 1.60%, 81.66666666666667% 2.06%,
-    83.33333333333334% 0.44%, 85% 3.14%, 86.66666666666667% 0.09%, 88.33333333333333% 2.47%, 90% 2.31%,
-    91.66666666666666% 0.80%, 93.33333333333333% 0.59%, 95% 0.29%, 96.66666666666667% 1.88%, 98.33333333333333% 2.95%,
-    100% 1.73%, 100% 98.04%, 98.33333333333333% 99.15%, 96.66666666666667% 98.23%, 95% 96.92%, 93.33333333333333% 98.56%,
-    91.66666666666667% 97.27%, 90% 99.73%, 88.33333333333333% 99.18%, 86.66666666666667% 99.45%, 85% 98.29%,
-    83.33333333333334% 99.82%, 81.66666666666667% 96.61%, 80% 98.45%, 78.33333333333333% 99.34%, 76.66666666666667% 98.07%,
-    75% 99.02%, 73.33333333333333% 96.55%, 71.66666666666667% 99.19%, 70% 98.84%, 68.33333333333334% 97.30%,
-    66.66666666666667% 98.77%, 65% 96.76%, 63.333333333333336% 96.91%, 61.666666666666664% 99.17%, 60% 98.59%,
-    58.33333333333333% 97.72%, 56.666666666666664% 99.22%, 55% 99.68%, 53.333333333333336% 98.56%, 51.666666666666664% 97.74%,
-    50% 98.86%, 48.33333333333333% 98.26%, 46.666666666666664% 97.07%, 44.99999999999999% 98.46%, 43.333333333333336% 99.17%,
-    41.666666666666664% 99.54%, 40% 97.32%, 38.33333333333333% 96.61%, 36.66666666666667% 96.99%, 35% 97.76%,
-    33.33333333333334% 99.92%, 31.66666666666667% 98.75%, 30% 98.62%, 28.33333333333333% 97.42%, 26.66666666666667% 96.65%,
-    25% 98.74%, 23.33333333333333% 98.46%, 21.66666666666667% 96.53%, 20% 96.95%, 18.33333333333333% 98.36%,
-    16.666666666666657% 97.22%, 15% 99.07%, 13.333333333333329% 99.46%, 11.666666666666671% 97.56%, 10% 96.96%,
-    8.333333333333343% 97.09%, 6.666666666666671% 99.87%, 5% 99.93%, 3.3333333333333286% 97.09%, 1.6666666666666714% 99.49%,
-    0% 99.82%
+    0% 0%, 100% 0%, 100% 95%,
+    97% 98.5%, 94% 94.5%, 91% 99%, 88% 95%, 84% 98.5%, 80% 94.5%,
+    76% 99%, 72% 95%, 68% 98.5%, 64% 94.5%, 60% 99%, 56% 95%,
+    52% 98.5%, 48% 94.5%, 44% 99%, 40% 95%, 36% 98.5%, 32% 94.5%,
+    28% 99%, 24% 95%, 20% 98.5%, 16% 94.5%, 12% 99%, 8% 95%,
+    4% 98.5%, 0% 94.5%
   );
 }
 
-.graphic-portfolio .sel-box {
+/* Yellow highlighter section marker (Reference 1) */
+.highlighter-yellow {
   position: relative;
-  border: 1px solid #ed3442;
-  background: rgba(255, 255, 255, .08);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .35);
+  display: inline-block;
+  z-index: 0;
 }
 
-.graphic-portfolio .sel-box > img {
-  display: block;
+.highlighter-yellow::before {
+  content: "";
+  position: absolute;
+  left: -0.35rem;
+  right: -0.45rem;
+  bottom: 0.08em;
+  top: 0.28em;
+  background: linear-gradient(95deg, #fce868 0%, #fced82 60%, #f9df57 100%);
+  transform: rotate(-0.8deg) skewX(-5deg);
+  border-radius: 0.28em 0.45em 0.2em 0.35em;
+  z-index: -1;
+  opacity: 0.92;
 }
 
-.graphic-portfolio .polaroid {
-  padding: 10px 10px 0;
-  border: 1px solid rgba(17, 18, 17, .16);
-  background: #fffefa;
-  box-shadow: 0 16px 25px rgba(24, 24, 22, .17);
+/* Masking tape strip */
+.masking-tape {
+  background: linear-gradient(180deg, rgba(242, 233, 198, 0.8), rgba(232, 221, 180, 0.72));
+  box-shadow: 0 1px 2px rgba(28, 34, 44, 0.14);
 }
 
-.graphic-portfolio .polaroid figcaption {
-  min-height: 90px;
-  color: #1d1d1b;
-  text-align: center;
+/* Warm sticky note */
+.sticky-note {
+  background: linear-gradient(170deg, #fff8d6 0%, #fdf0b8 100%);
+  box-shadow:
+    0 10px 22px -10px rgba(28, 34, 44, 0.2),
+    0 2px 4px rgba(28, 34, 44, 0.08);
 }
 
-.graphic-portfolio .text-shadow-hard {
-  text-shadow: 3px 4px 0 rgba(17, 18, 17, .72);
-}
-
-.graphic-portfolio .animate-rise {
-  animation: graphic-rise .8s cubic-bezier(.2, .75, .2, 1) both;
-}
-
-.graphic-portfolio .animate-marquee {
-  animation: graphic-marquee 28s linear infinite;
-  will-change: transform;
-}
-
-@keyframes graphic-rise {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes graphic-marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
-@media (max-width: 640px) {
-  .graphic-portfolio .polaroid figcaption {
-    min-height: 65px;
-    font-size: 1rem;
-    line-height: 1.35;
-  }
+/* Matte business card */
+.business-card {
+  background: linear-gradient(155deg, #ffffff 0%, #f6f4ef 100%);
+  box-shadow:
+    0 14px 28px -12px rgba(15, 23, 42, 0.26),
+    0 3px 8px -2px rgba(15, 23, 42, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .graphic-portfolio .animate-rise,
-  .graphic-portfolio .animate-marquee {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .desk-blueprint {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .kraft-board {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .paper-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .torn-edge-bottom {
+    clip-path: none !important;
   }
 }

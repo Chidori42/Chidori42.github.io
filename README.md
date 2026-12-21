@@ -1,21 +1,20 @@
-# Abdellatif El Fagrouch — Portfolio
+# Abdellatif El Fagrouch — Interactive CV Portfolio
 
-The site is a single-page React portfolio with English, French, and Arabic content. It uses the `GraphicPortfolio` experience as the only portfolio interface, with RTL layout for Arabic.
+Personal portfolio built with React, TypeScript, Vite, and Tailwind CSS. It is deployed to GitHub Pages at [abdellatif-alpha.vercel.app/](https://abdellatif-alpha.vercel.app/).
 
-## Development
+## Local development
 
-```bash
-npm install
-npm run dev
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
 ## Production build
 
-```bash
-npm run build
-npm run preview
+```sh
+bun run build
 ```
 
-Google Analytics is optional. Set `VITE_GA_MEASUREMENT_ID` in `.env` or your deployment environment to enable it.
+## Contact form
 
-The GitHub Pages workflow builds and deploys the static site from `dist/`.
+The contact form submits through FormSubmit to the address in `src/data/cvData.ts`. FormSubmit requires email confirmation the first time the form is used; confirm that message before expecting submissions to arrive.
