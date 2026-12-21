@@ -5,14 +5,14 @@ Personal portfolio built with React, TypeScript, Vite, and Tailwind CSS. It is d
 ## Local development
 
 ```sh
-bun install --frozen-lockfile
-bun run dev
+npm install
+npm run dev
 ```
 
 ## Production build
 
 ```sh
-bun run build
+npm run build
 ```
 
 ## Contact form
